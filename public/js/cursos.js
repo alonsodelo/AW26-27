@@ -139,8 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
         renderizarCursos(cursosFiltrados);
     }
 
-    // 2. Petición Fetch a la API REST (Sesión 6)
-    async function cargarCursosDesdeAPI() {
+    async function cargarCursosDesdeAPI() { //fetch al router
         try {
             const respuesta = await fetch("/api/cursos");
             if (!respuesta.ok) {
