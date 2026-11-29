@@ -73,6 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const titulo = document.createElement("h3");
             titulo.className = "card-title h5";
+            titulo.id = "tituloCursos";
             titulo.textContent = curso.nombre ?? "Curso sin título";
 
             if (estaCompleto) {
