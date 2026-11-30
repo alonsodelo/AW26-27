@@ -1,31 +1,64 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     const menuUsuario = document.getElementById("menuUsuario");
     if (!menuUsuario) return;
 
-    let sesionActiva = null;
+    const avisoSesion = document.createElement("div"); // para mostrar un error si falla el logout
+
+    // Mientras responde el servidor se ocultan los enlaces privados
+    actualizarMenuPrincipal(null);
+
+    let usuario = null; // null = visitante
     try {
-        const datosGuardados = localStorage.getItem("sesionUsuario");
-        if (datosGuardados) {
-            sesionActiva = JSON.parse(datosGuardados);
-        }
-    } catch (e) {
-        console.warn("Estado de sesión inválido, se usa sesión cerrada por defecto:", e);
-        sesionActiva = null;
+        const resultado = await peticionAPI("/api/sesion");
+        usuario = resultado.usuario;
+    } catch (error) {
+        console.warn("No se pudo consultar la sesión, se muestra el menú de visitante:", error);
     }
 
-    renderizarMenuUsuario(sesionActiva);
+    actualizarMenuPrincipal(usuario);
+    renderizarMenuUsuario(usuario);
 
-    function renderizarMenuUsuario(sesion) {
+    function actualizarMenuPrincipal(usuario) {
+        const esAlumno = usuario?.rol === "alumno";
+        const esAdmin = usuario?.rol === "admin";
+
+        mostrarEnlace("docentes.html", esAlumno || esAdmin);
+        mostrarEnlace("aulas.html", esAlumno || esAdmin);
+        mostrarEnlace("matriculas.html", esAlumno);
+        mostrarEnlace("administracion.html", esAdmin);
+    }
+
+    function mostrarEnlace(href, visible) {
+        const enlace = document.querySelector(`.navbarPrincipal a[href="${href}"]`);
+        if (enlace) {
+            enlace.closest("li").hidden = !visible;
+        }
+    }
+
+    async function cerrarSesion() {
+        try {
+            await peticionAPI("/api/logout", "POST");
+            window.location.href = "index.html";
+        } catch (error) {
+            if (error.estado === 401) { // la sesión ya no era válida
+                window.location.href = "index.html";
+                return;
+            }
+            document.querySelector("main").prepend(avisoSesion);
+            mostrarErrorAPI(avisoSesion, error);
+        }
+    }
+
+    function renderizarMenuUsuario(usuario) {
         menuUsuario.textContent = "";
 
-        if (sesion && sesion.activa) {
-            const liCuenta = document.createElement("li");
-            liCuenta.className = "nav-item";
-            const enlaceCuenta = document.createElement("a");
-            enlaceCuenta.className = "nav-link";
-            enlaceCuenta.href = "perfil.html";
-            enlaceCuenta.textContent = "Sesión";
-            liCuenta.appendChild(enlaceCuenta);
+        if (usuario) {
+            const liNombre = document.createElement("li");
+            liNombre.className = "nav-item";
+            const textoNombre = document.createElement("span");
+            textoNombre.className = "navbar-text text-white";
+            textoNombre.textContent = usuario.nombre;
+            liNombre.appendChild(textoNombre);
 
             const liCerrar = document.createElement("li");
             liCerrar.className = "nav-item";
@@ -36,12 +69,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             enlaceCerrar.addEventListener("click", (e) => {
                 e.preventDefault();
-                localStorage.removeItem("sesionUsuario");
-                window.location.href = "index.html";
+                cerrarSesion();
             });
 
             liCerrar.appendChild(enlaceCerrar);
-            menuUsuario.appendChild(liCuenta);
+            menuUsuario.appendChild(liNombre);
             menuUsuario.appendChild(liCerrar);
 
         } else {

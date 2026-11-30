@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node app.js",
     "dev": "node --watch app.js",
-    "express": "node --watch main.js"
+    "passwords": "node scripts/convertir-passwords.js"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +15,7 @@
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "express-session": "^1.19.0",
     "mariadb": "^3.5.5"
   },
   "repository": {

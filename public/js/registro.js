@@ -2,23 +2,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const formulario = document.getElementById("formRegistro");
     const contenedorResumen = document.getElementById("resumenConfirmacion");
 
-    formulario.addEventListener("submit", (evento) => {
+    formulario.addEventListener("submit", async (evento) => {
         evento.preventDefault();
 
         limpiarErrores();
         contenedorResumen.textContent = "";
 
         const inputNombre = document.getElementById("nombre");
-        const inputApellidos = document.getElementById("apellidos")
         const inputEmail = document.getElementById("email")
         const inputPassword = document.getElementById("password")
         const inputPasswordConfirm = document.getElementById("confirmarPassword")
     
         const nombre = inputNombre.value.trim();
-        const apellidos = inputApellidos.value.trim();
         const email = inputEmail.value.trim();
-        const password = inputPassword.value.trim();
-        const passwordConfirm = inputPasswordConfirm.value.trim();
+        const password = inputPassword.value;
+        const passwordConfirm = inputPasswordConfirm.value;
 
         let ok = true;
 
@@ -27,14 +25,6 @@ document.addEventListener("DOMContentLoaded", () => {
             ok = false;
         } else if (nombre.length < 2) {
             mostrarError(inputNombre, "error-nombre", "El nombre debe tener al menos 2 caracteres.");
-            ok = false;
-        }
-
-        if (apellidos === "") {
-            mostrarError(inputApellidos, "error-apellidos", "Los apellidos son obligatorios.");
-            ok = false;
-        } else if (apellidos.length < 2) {
-            mostrarError(inputApellidos, "error-apellidos", "Los apellidos deben tener al menos 2 caracteres.");
             ok = false;
         }
 
@@ -65,23 +55,17 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (ok) {
-            const estadoSesion = {
-                activa: true,
-                nombre: nombre
-            };
-
-            try {
-                localStorage.setItem("sesionUsuario", JSON.stringify(estadoSesion));
-            } catch (e) {
-                console.warn("No se ha podido guardar la sesión en localStorage:", e);
-            }
-
-            mostrarConfirmacionDOM(nombre, apellidos, email);
-            formulario.reset();
+           try {
+            await peticionAPI("/api/registro", "POST", { nombre, email, password, confirmarPassword: passwordConfirm });
+            mostrarConfirmacionDOM();
 
             setTimeout(() => {
-                window.location.href = "index.html";
-            }, 1500);
+                window.location.href = "login.html";
+            }, 1200);
+           } catch (err) {
+             mostrarErrorAPI(contenedorResumen, err);
+           }
+            
         }
     });
 
@@ -99,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
         mensajesError.forEach((div) => (div.textContent = ""));
     }
 
-    function mostrarConfirmacionDOM(nombre, apellidos, email) {
+    function mostrarConfirmacionDOM() {
         const alerta = document.createElement("div");
         alerta.className = "alert alert-success";
         alerta.setAttribute("role", "alert");

@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const formulario = document.getElementById("formLogin");
     const contenedorResumen = document.getElementById("resumenLogin");
 
-    formulario.addEventListener("submit", (evento) => {
+    formulario.addEventListener("submit", async (evento) => {
         evento.preventDefault();
 
         limpiarErrores();
@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const inputPassword = document.getElementById("password")
 
         const email = inputEmail.value.trim();
-        const password = inputPassword.value.trim();
+        const password = inputPassword.value; 
 
         let ok = true;
 
@@ -25,32 +25,25 @@ document.addEventListener("DOMContentLoaded", () => {
             ok = false;
         }
 
-        const regexPassword = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
         if (password === "") {
             mostrarError(inputPassword, "error-password", "Debes introducir una contraseña.");
             ok = false;
-        } else if (!regexPassword.test(password)) {
-            mostrarError(inputPassword, "error-password", "La contraseña debe tener al menos 8 caracteres e incluir letras y números.");
-            ok = false;
-        }
+        } 
 
         if (ok) {
-          mostrarMensajeExito(email);
-          const estadoSesion = {
-                activa: true
-            };
+            try { 
+                await peticionAPI("/api/login", "POST", { email, password});
+                mostrarMensajeExito(email);
 
-            try {
-                localStorage.setItem("sesionUsuario", JSON.stringify(estadoSesion));
-            } catch (e) {
-                console.warn("No se pudo guardar el estado de la sesión:", e);
+                setTimeout(() => {
+                    window.location.href = "index.html";
+                }, 1200);
+            } catch (err) {
+                mostrarErrorAPI(contenedorResumen, err);
             }
-        
-            setTimeout(() => {
-                window.location.href = "index.html";
-            }, 1200);
         }
     });
+
 
     function mostrarError(inputElemento, idDivError, mensaje) {
         inputElemento.classList.add("is-invalid"); // Clase de Bootstrap que pone el borde rojo y activa .invalid-feedback
@@ -73,4 +66,5 @@ document.addEventListener("DOMContentLoaded", () => {
         alerta.textContent = `Sesión iniciada como ${email}. Redirigiendo a Inicio...`;
         contenedorResumen.appendChild(alerta);
     }
+
 });
