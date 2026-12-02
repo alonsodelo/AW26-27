@@ -3,7 +3,9 @@ import path from 'path'; //estos dos son nativos de node
 import { fileURLToPath } from 'url'; 
 import session from "express-session";
 
+import aulasRouter from "./routes/aulas.routes.js";
 import cursosRouter from './routes/cursos.routes.js';
+import docentesRouter from "./routes/docentes.routes.js";
 import usuariosRouter from "./routes/usuarios.routes.js";
 import authRouter from "./routes/auth.routes.js";
 
@@ -23,7 +25,9 @@ app.use(express.json()); //traducir a json
 app.use(express.urlencoded({ extended: true })); //formularios HTML
 app.use(express.static(path.join(__dirname, 'public'))); //navegador sabe donde esta public/
 
-app.use('/api/cursos', cursosRouter); //rutas api rest
+app.use("/api/aulas", aulasRouter); //rutas api rest
+app.use('/api/cursos', cursosRouter); 
+app.use("/api/docentes", docentesRouter);
 app.use("/api/usuarios", usuariosRouter);
 app.use("/api", authRouter);
 

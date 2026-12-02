@@ -18,7 +18,7 @@ async function convertirPasswords() {
             await query("UPDATE usuarios set password = ? WHERE id_usuario = ?", [hashNuevo, usuario.id_usuario]);
             actualizados++;
         }
-        //console.log(`Contraseñas actualizadas: ${actualizados}`)
+        console.log(`Contraseñas actualizadas: ${actualizados}`)
     } catch (err) {
         console.error("Error conviertiendo contraseñas: ", err);
         process.exitCode = 1;

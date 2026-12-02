@@ -43,9 +43,34 @@
         </nav>
     </header>
 
-<main>
-<h1>Centro de Formación</h1>
-<p>Contenido principal del centro de aulas</p>
+<main class="container my-4">
+    <div class="mb-4">
+        <h1>Aulas</h1>
+        <p>Consulta los espacios del centro de formación</p>
+    </div>
+
+    <div id="mensajeAulas" class="mb-3" role="status"></div>
+
+    <div class="card shadow-sm border rounded-3 overflow-hidden formulario-fondo">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light border-bottom">
+                        <tr>
+                            <th scope="col" class="ps-4">Nombre</th>
+                            <th scope="col">Edificio</th>
+                            <th scope="col">Planta</th>
+                            <th scope="col">Capacidad</th>
+                            <th scope="col">Equipamiento</th>
+                            <th scope="col">Cursos</th>
+                            <th scope="col" class="text-center pe-4">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaAulas"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </main>
 <footer>
     
@@ -53,6 +78,7 @@
 <script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/api.js" defer></script>
 <script src="js/sesion.js" defer></script>
+<script src="js/aulas.js" defer></script>
 </body>
 
 </html>
