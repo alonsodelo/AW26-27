@@ -31,10 +31,10 @@ document.addEventListener("DOMContentLoaded", () => {
         return celda;
     }
 
-    function renderizarAulas(aula) {
+    function renderizarAulas(aulas) {
         tablaAulas.textContent = "";
 
-        aula.forEach((aula) => {
+        aulas.forEach((aula) => {
             const fila = document.createElement("tr");
 
             const celdaEstado = document.createElement("td");
