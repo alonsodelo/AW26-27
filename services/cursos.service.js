@@ -19,7 +19,7 @@ const sqlCursos = `
 `;
 
 // Las plazas libres se calculan en JS
-function conPlazasLibres(curso) {
+export function conPlazasLibres(curso) {
     return { ...curso, plazas_libres: curso.plazas - curso.matriculados };
 }
 
@@ -166,9 +166,12 @@ export async function eliminarCurso(id) {
         const resultado = await query("DELETE FROM cursos WHERE id_curso = ?", [id]);
         if (resultado.affectedRows === 0)
             throw crearError(404, "El curso no existe");
+        return { eliminado: true };
     } catch (err) {
-        if (err.errno === 1451) // tiene matrículas asociadas
-            throw crearError(400, "Tiene matrículas asociadas; puedes marcarlo como inactivo");
-        throw err;
+        if (err.errno !== 1451) 
+            throw err;
     }
+
+    await query("UPDATE cursos SET estado = 'inactivo' WHERE id_curso = ?", [id]);
+    return { eliminado: false };
 }
