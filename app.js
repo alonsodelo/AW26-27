@@ -28,6 +28,7 @@ app.use(express.static(path.join(__dirname, 'public'))); //navegador sabe donde 
 app.use("/api/aulas", aulasRouter); //rutas api rest
 app.use('/api/cursos', cursosRouter); 
 app.use("/api/docentes", docentesRouter);
+app.use('/api/matriculas', matriculasRouter);
 app.use("/api/usuarios", usuariosRouter);
 app.use("/api", authRouter);
 
