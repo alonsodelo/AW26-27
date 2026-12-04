@@ -1,5 +1,5 @@
 import { crearError } from "../utils/errores.js";
-import { query } from "../db/mariadb.js";
+import { query, pool } from "../db/mariadb.js";
 
 export async function matricular(idUsuario, idCurso) {
     let conn;

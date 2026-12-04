@@ -1,12 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
     let cursos = [];
+    let usuario = null;
 
     const contenedorCursos = document.getElementById("contenedorCursos");
     const contadorCursos = document.getElementById("contadorCursos");
     const buscador = document.getElementById("buscadorCursos");
-    const formulario = document.getElementById("formNuevoCurso");
-    const errorFormulario = document.getElementById("errorFormularioCurso");
     const btnFiltroPlazas = document.getElementById("btnFiltroPlazas");
+    const mensajeCursos = document.getElementById("mensajeCursos");
 
     let filtroPlazasActual = "todas";
     let textoBusqueda = "";
@@ -43,6 +43,26 @@ document.addEventListener("DOMContentLoaded", () => {
         contenedorCursos.appendChild(alerta);
     }
 
+    function crearAccionMatricula(curso, estaCompleto, estaInactivo) {
+        if (usuario?.rol === "admin") return null;
+
+        if (!usuario) {
+            const enlace = document.createElement("a");
+            enlace.href = "login.html";
+            enlace.className = "btn btn-curso btn-sm";
+            enlace.textContent = "Inicia sesión para matricularte";
+            return enlace;
+        }
+
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "btn btn-curso btn-sm";
+        boton.dataset.id = curso.id_curso;
+        boton.textContent = estaInactivo ? "No disponible" : estaCompleto ? "Sin plazas" : "Matricularse";
+        boton.disabled = estaInactivo || estaCompleto;
+        return boton;
+    }
+
     function renderizarCursos(listaCursos) {
         contenedorCursos.textContent = "";
         if (contadorCursos) {
@@ -58,7 +78,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         listaCursos.forEach((curso) => {
-            const estaCompleto = Number(curso.plazas) === 0;
+            const estaCompleto = curso.plazas_libres <= 0;
+            const estaInactivo = curso.estado !== "activo";
 
             const columna = document.createElement("div");
             columna.className = "col-md-6 col-lg-4";
@@ -67,6 +88,11 @@ document.addEventListener("DOMContentLoaded", () => {
             tarjeta.className = estaCompleto
                 ? "card h-100 border-danger curso-completo"
                 : "card h-100";
+
+            const imagen = document.createElement("img");
+            imagen.src = curso.imagen ?? "img/fih.png";
+            imagen.alt = `Imagen del curso ${curso.nombre}`;
+            imagen.className = "card-img-top";
 
             const cuerpo = document.createElement("div");
             cuerpo.className = "card-body d-flex flex-column";
@@ -82,6 +108,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 titulo.appendChild(badgeCompleto);
             }
 
+            if (estaInactivo) {
+                const badgeInactivo = document.createElement("span");
+                badgeInactivo.className = "badge bg-secondary ms-2";
+                badgeInactivo.textContent = "Inactivo";
+                titulo.appendChild(badgeInactivo);
+            }
+
             const infoEspecialidad = document.createElement("p");
             infoEspecialidad.className = "card-text mb-1";
             infoEspecialidad.textContent = `Área: ${curso.especialidad ?? "General"} · Docente: ${curso.docente ?? "Por asignar"}`;
@@ -90,32 +123,41 @@ document.addEventListener("DOMContentLoaded", () => {
             infoAula.className = "card-text mb-1";
             infoAula.textContent = `Aula: ${curso.aula ?? "Por asignar"} (${curso.edificio ?? "Centro"})`;
 
+            const infoFechas = document.createElement("p");
+            infoFechas.className = "card-text mb-1";
+            infoFechas.textContent = `Del ${formatearFecha(curso.fecha_inicio)} al ${formatearFecha(curso.fecha_fin)}`;
+
             const infoHorario = document.createElement("p");
             infoHorario.className = "card-text mb-1";
             infoHorario.textContent = `Horario: ${curso.horario || "Por determinar"}`;
 
             const infoPlazas = document.createElement("p");
             infoPlazas.className = estaCompleto ? "card-text text-danger fw-bold mb-3" : "card-text mb-3";
-            infoPlazas.textContent = `Plazas ofertadas: ${curso.plazas}`;
+            infoPlazas.textContent = `Plazas libres: ${curso.plazas_libres} de ${curso.plazas}`;
 
             const zonaBotones = document.createElement("div");
-            zonaBotones.className = "mt-auto d-flex gap-2";
+            zonaBotones.className = "mt-auto d-flex flex-wrap gap-2";
 
-            const btnMatricular = document.createElement("button");
-            btnMatricular.type = "button";
-            btnMatricular.className = "btn btn-curso btn-sm";
-            btnMatricular.textContent = estaCompleto ? "Sin plazas" : "Matricularse";
-            btnMatricular.disabled = estaCompleto;
+            const enlaceDetalle = document.createElement("a");
+            enlaceDetalle.href = `detalle-curso.html?id=${curso.id_curso}`;
+            enlaceDetalle.className = "btn btn-light btn-sm";
+            enlaceDetalle.textContent = "Ver detalle";
+            zonaBotones.appendChild(enlaceDetalle);
 
-            zonaBotones.appendChild(btnMatricular);
+            const accion = crearAccionMatricula(curso, estaCompleto, estaInactivo);
+            if (accion) {
+                zonaBotones.appendChild(accion);
+            }
 
             cuerpo.appendChild(titulo);
             cuerpo.appendChild(infoEspecialidad);
             cuerpo.appendChild(infoAula);
+            cuerpo.appendChild(infoFechas);
             cuerpo.appendChild(infoHorario);
             cuerpo.appendChild(infoPlazas);
             cuerpo.appendChild(zonaBotones);
 
+            tarjeta.appendChild(imagen);
             tarjeta.appendChild(cuerpo);
             columna.appendChild(tarjeta);
             contenedorCursos.appendChild(columna);
@@ -127,10 +169,10 @@ document.addEventListener("DOMContentLoaded", () => {
             let ok = true;
             switch (filtroPlazasActual) {
                 case "disponibles":
-                    ok = Number(curso.plazas) > 0;
+                    ok = curso.plazas_libres > 0;
                     break;
                 case "completos":
-                    ok = Number(curso.plazas) === 0;
+                    ok = curso.plazas_libres <= 0;
                     break;
             }
             return ok && (curso.nombre ?? "").toLowerCase().includes(textoBusqueda);
@@ -139,19 +181,30 @@ document.addEventListener("DOMContentLoaded", () => {
         renderizarCursos(cursosFiltrados);
     }
 
-    async function cargarCursosDesdeAPI() { //fetch al router
+    async function cargarCursosDesdeAPI() {
         try {
-            const respuesta = await fetch("/api/cursos");
-            if (!respuesta.ok) {
-                throw new Error(`Error HTTP: ${respuesta.status}`);
-            }
-            cursos = await respuesta.json();
+            cursos = await peticionAPI("/api/cursos");
             actualizarVista();
         } catch (error) {
             console.error("Error al cargar el catálogo:", error);
             mostrarError("No se pudo cargar el catálogo de cursos.");
         }
     }
+
+    contenedorCursos.addEventListener("click", async (evento) => {
+        const boton = evento.target.closest("button[data-id]");
+        if (!boton) return;
+
+        boton.disabled = true;
+        try {
+            const resultado = await peticionAPI("/api/matriculas", "POST", { id_curso: Number(boton.dataset.id) });
+            mostrarExito(mensajeCursos, resultado.mensaje);
+            await cargarCursosDesdeAPI();
+        } catch (error) {
+            mostrarErrorAPI(mensajeCursos, error);
+            boton.disabled = false;
+        }
+    });
 
     let temporizador;
     if (buscador) {
@@ -166,15 +219,6 @@ document.addEventListener("DOMContentLoaded", () => {
             temporizador = setTimeout(() => {
                 actualizarVista();
             }, 500);
-        });
-    }
-
-    if (formulario) {
-        formulario.addEventListener("submit", (evento) => {
-            evento.preventDefault();
-            if (errorFormulario) {
-                errorFormulario.textContent = "No esta todavia metelo por sql";
-            }
         });
     }
 
@@ -193,6 +237,14 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 3. Arrancamos la carga inicial desde MariaDB
-    cargarCursosDesdeAPI();
+    async function iniciar() {
+        try {
+            usuario = (await peticionAPI("/api/sesion")).usuario;
+        } catch (error) {
+            usuario = null;
+        }
+        await cargarCursosDesdeAPI();
+    }
+
+    iniciar();
 });

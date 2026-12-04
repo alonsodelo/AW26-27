@@ -6,6 +6,7 @@ import session from "express-session";
 import aulasRouter from "./routes/aulas.routes.js";
 import cursosRouter from './routes/cursos.routes.js';
 import docentesRouter from "./routes/docentes.routes.js";
+import matriculasRouter from "./routes/matriculas.routes.js"
 import usuariosRouter from "./routes/usuarios.routes.js";
 import authRouter from "./routes/auth.routes.js";
 

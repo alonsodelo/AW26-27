@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Centro de Formación</title> <!--Falta elegir el nombre de la página creo que es centro Formación-->
+    <title>Detalle del curso - Centro de Formación</title>
    
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/estilos.css">
@@ -44,17 +44,57 @@
     </header>
 
 <main class="container my-4">
-       <div class="container">
-        <nav style="--bs-breadcrumb-divider: '>'">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
-                <li class="breadcrumb-item"><a href="cursos.html">Cursos</a></li>
-                <li class="breadcrumb-item active">Detalles del curso</li>
-            </ol>
-        </nav>  
-   </div>
-<h1>Centro de Formación</h1>
-<p>Contenido del detalle de un curso</p>
+    <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="cursos.html">Cursos</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Detalle del curso</li>
+        </ol>
+    </nav>
+
+    <!-- Cargando / error (curso inexistente, id no válido...) -->
+    <div id="mensajeDetalle" class="mb-3" role="status">Cargando curso...</div>
+
+    <!-- Se muestra (quitando hidden) cuando llega el curso -->
+    <article id="detalleCurso" class="card tarjeta-registro overflow-hidden" hidden>
+        <div class="row g-0">
+            <div class="col-md-5">
+                <img id="imagenCurso" src="img/fih.png" alt="" class="img-fluid w-100 h-100" style="object-fit: cover;">
+            </div>
+            <div class="col-md-7">
+                <div class="card-body p-4">
+                    <h1 id="nombreCurso" class="h2 mb-2">Curso</h1>
+                    <span id="estadoCurso" class="badge mb-3"></span>
+
+                    <p id="descripcionCurso" class="card-text"></p>
+
+                    <dl class="row mb-4">
+                        <dt class="col-sm-4">Docente</dt>
+                        <dd class="col-sm-8" id="docenteCurso"></dd>
+
+                        <dt class="col-sm-4">Especialidad</dt>
+                        <dd class="col-sm-8" id="especialidadCurso"></dd>
+
+                        <dt class="col-sm-4">Aula</dt>
+                        <dd class="col-sm-8" id="aulaCurso"></dd>
+
+                        <dt class="col-sm-4">Fechas</dt>
+                        <dd class="col-sm-8" id="fechasCurso"></dd>
+
+                        <dt class="col-sm-4">Horario</dt>
+                        <dd class="col-sm-8" id="horarioCurso"></dd>
+
+                        <dt class="col-sm-4">Plazas libres</dt>
+                        <dd class="col-sm-8" id="plazasCurso"></dd>
+                    </dl>
+
+                    <!-- Botón "Matricularse" o enlace al login, según el usuario -->
+                    <div id="zonaMatricula"></div>
+                    <div id="mensajeMatricula" class="mt-3" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+    </article>
 </main>
 <footer>
     
@@ -62,6 +102,6 @@
 <script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/api.js" defer></script>
 <script src="js/sesion.js" defer></script>
-
+<script src="js/detalle-curso.js" defer></script>
 </body>
 </html>

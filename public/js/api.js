@@ -46,3 +46,15 @@ function mostrarErrorAPI(contenedor, error) {
 
     contenedor.appendChild(alerta);
 }
+
+function mostrarExito(contenedor, mensaje) {
+    contenedor.textContent = "";
+    const alerta = document.createElement("div");
+    alerta.className = "alert alert-success";
+    alerta.textContent = mensaje;
+    contenedor.appendChild(alerta);
+}
+
+function formatearFecha(texto) {
+    return texto ? texto.slice(0, 10).split("-").reverse().join("/") : "-";
+}

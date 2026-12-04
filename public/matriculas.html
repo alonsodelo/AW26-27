@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Centro de Formación</title> <!--Falta elegir el nombre de la página creo que es centro Formación-->
+    <title>Mis matrículas - Centro de Formación</title>
    
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/estilos.css">
@@ -44,8 +44,35 @@
     </header>
 
 <main class="container my-4">
-<h1>Centro de Formación</h1>
-<p>Contenido principal de matriculas</p>
+    <div class="mb-4">
+        <h1>Mis matrículas</h1>
+        <p>Consulta tus cursos, cancela una matrícula activa o vuelve a matricularte en una cancelada.</p>
+    </div>
+
+    <!-- Cargando / vacío / error / resultado de cancelar o reactivar -->
+    <div id="mensajeMatriculas" class="mb-3" role="status" aria-live="polite"></div>
+
+    <div class="card shadow-sm border rounded-3 overflow-hidden formulario-fondo">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <caption class="visually-hidden">Matrículas del alumno</caption>
+                    <thead class="table-light border-bottom">
+                        <tr>
+                            <th scope="col" class="ps-4">Curso</th>
+                            <th scope="col">Inicio</th>
+                            <th scope="col">Fin</th>
+                            <th scope="col">Horario</th>
+                            <th scope="col">Fecha de matrícula</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col" class="text-center pe-4">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaMatriculas"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </main>
 <footer>
     
@@ -53,6 +80,7 @@
 <script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/api.js" defer></script>
 <script src="js/sesion.js" defer></script>
+<script src="js/matriculas.js" defer></script>
 </body>
 
 </html>

@@ -41,8 +41,9 @@ router.put('/:id', requiereLogin, requiereAdmin, async (req, res, next) => {
 
 router.delete('/:id', requiereLogin, requiereAdmin, async (req, res, next) => {
     try {
-        await eliminarCurso(leerId(req.params.id));
-        res.status(204).end();
+        const { eliminado } = await eliminarCurso(leerId(req.params.id));
+        if (eliminado) res.status(204).end();
+        else res.status(200).json({ mensaje: "El curso tiene matrículas: se ha marcado como inactivo" });
     } catch (err) {
         next(err);
     }

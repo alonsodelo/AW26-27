@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Centro de Formación</title> <!--Falta elegir el nombre de la página creo que es centro Formación-->
+    <title>Administración - Centro de Formación</title>
    
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/estilos.css">
@@ -44,8 +44,199 @@
     </header>
 
 <main class="container my-4">
-<h1>Centro de Formación</h1>
-<p>Contenido principal del centro de administracion</p>
+    <div class="mb-4">
+        <h1>Administración</h1>
+        <p>Gestiona los cursos, consulta los usuarios y las matrículas del centro.</p>
+    </div>
+
+    <!-- Aviso si no es admin o no hay sesión -->
+    <div id="avisoAdmin" class="mb-3" role="status"></div>
+
+    <!-- Se muestra (quitando hidden) solo si el usuario es admin -->
+    <div id="panelAdmin" hidden>
+
+        <nav class="mb-4" aria-label="Secciones de administración">
+            <a href="#seccionCursos" class="btn btn-curso btn-sm">Cursos</a>
+            <a href="#seccionUsuarios" class="btn btn-curso btn-sm">Usuarios</a>
+            <a href="#seccionMatriculas" class="btn btn-curso btn-sm">Matrículas</a>
+            <a href="docentes.html" class="btn btn-curso btn-sm">Docentes</a>
+            <a href="aulas.html" class="btn btn-curso btn-sm">Aulas</a>
+        </nav>
+
+        <!-- ===================== CURSOS ===================== -->
+        <section id="seccionCursos" class="mb-5" aria-labelledby="tituloSeccionCursos">
+            <h2 id="tituloSeccionCursos" class="h3 text-white">Cursos</h2>
+
+            <div class="card tarjeta-registro mb-4">
+                <div class="card-body p-4">
+                    <h3 id="tituloFormCurso" class="h4 mb-3">Nuevo curso</h3>
+                    <p class="small mb-3">Los campos marcados con * son obligatorios.</p>
+
+                    <form id="formCurso" novalidate>
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <label for="nombre" class="form-label">Nombre del curso *</label>
+                                <input type="text" class="form-control formulario-fondo" id="nombre" name="nombre" required maxlength="100" aria-describedby="error-nombre">
+                                <div class="invalid-feedback" id="error-nombre" role="alert"></div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="estado" class="form-label">Estado *</label>
+                                <select class="form-select formulario-fondo" id="estado" name="estado" required aria-describedby="error-estado">
+                                    <option value="activo">Activo</option>
+                                    <option value="inactivo">Inactivo</option>
+                                </select>
+                                <div class="invalid-feedback" id="error-estado" role="alert"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="descripcion" class="form-label">Descripción</label>
+                            <textarea class="form-control formulario-fondo" id="descripcion" name="descripcion" rows="3" aria-describedby="error-descripcion"></textarea>
+                            <div class="invalid-feedback" id="error-descripcion" role="alert"></div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="fecha_inicio" class="form-label">Fecha de inicio *</label>
+                                <input type="date" class="form-control formulario-fondo" id="fecha_inicio" name="fecha_inicio" required aria-describedby="error-fecha_inicio">
+                                <div class="invalid-feedback" id="error-fecha_inicio" role="alert"></div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="fecha_fin" class="form-label">Fecha de fin *</label>
+                                <input type="date" class="form-control formulario-fondo" id="fecha_fin" name="fecha_fin" required aria-describedby="error-fecha_fin">
+                                <div class="invalid-feedback" id="error-fecha_fin" role="alert"></div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="horario" class="form-label">Horario</label>
+                                <input type="text" class="form-control formulario-fondo" id="horario" name="horario" maxlength="100" placeholder="Ej. L y X 16:00-18:00" aria-describedby="error-horario">
+                                <div class="invalid-feedback" id="error-horario" role="alert"></div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="id_docente" class="form-label">Docente *</label>
+                                <select class="form-select formulario-fondo" id="id_docente" name="id_docente" required aria-describedby="error-id_docente">
+                                    <option value="">Cargando docentes...</option>
+                                </select>
+                                <div class="invalid-feedback" id="error-id_docente" role="alert"></div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="id_aula" class="form-label">Aula *</label>
+                                <select class="form-select formulario-fondo" id="id_aula" name="id_aula" required aria-describedby="error-id_aula">
+                                    <option value="">Cargando aulas...</option>
+                                </select>
+                                <div class="invalid-feedback" id="error-id_aula" role="alert"></div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="plazas" class="form-label">Plazas *</label>
+                                <input type="number" class="form-control formulario-fondo" id="plazas" name="plazas" required min="1" step="1" aria-describedby="error-plazas">
+                                <div class="invalid-feedback" id="error-plazas" role="alert"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="imagen" class="form-label">Imagen</label>
+                            <select class="form-select formulario-fondo" id="imagen" name="imagen" aria-describedby="error-imagen">
+                                <option value="">Sin imagen</option>
+                                    <option value="img/cursos/curso01.png">Curso 1 (curso01.png)</option>
+                                    <option value="img/cursos/curso02.png">Curso 2 (curso02.png)</option>
+                                    <option value="img/cursos/curso03.png">Curso 3 (curso03.png)</option>
+                                    <option value="img/cursos/curso04.png">Curso 4 (curso04.png)</option>
+                                    <option value="img/cursos/curso05.png">Curso 5 (curso05.png)</option>
+                                    <option value="img/cursos/curso06.png">Curso 6 (curso06.png)</option>
+                                    <option value="img/cursos/curso07.png">Curso 7 (curso07.png)</option>
+                                    <option value="img/cursos/curso08.png">Curso 8 (curso08.png)</option>
+                            </select>
+                            <div class="invalid-feedback" id="error-imagen" role="alert"></div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="submit" id="btnGuardarCurso" class="btn btn-registro">Crear curso</button>
+                            <button type="button" id="btnCancelarEdicion" class="btn btn-light" hidden>Cancelar edición</button>
+                        </div>
+                    </form>
+
+                    <!-- Resultado de crear / editar / eliminar -->
+                    <div id="mensajeFormCurso" class="mt-3" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <div id="mensajeCursosAdmin" class="mb-3" role="status"></div>
+            <div class="card shadow-sm border rounded-3 overflow-hidden formulario-fondo">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <caption class="visually-hidden">Cursos del centro</caption>
+                            <thead class="table-light border-bottom">
+                                <tr>
+                                    <th scope="col" class="ps-4">Nombre</th>
+                                    <th scope="col">Docente</th>
+                                    <th scope="col">Aula</th>
+                                    <th scope="col">Fechas</th>
+                                    <th scope="col">Plazas libres</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col" class="text-center pe-4">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaCursosAdmin"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== USUARIOS ===================== -->
+        <section id="seccionUsuarios" class="mb-5" aria-labelledby="tituloSeccionUsuarios">
+            <h2 id="tituloSeccionUsuarios" class="h3 text-white">Usuarios</h2>
+            <div id="mensajeUsuarios" class="mb-3" role="status"></div>
+            <div class="card shadow-sm border rounded-3 overflow-hidden formulario-fondo">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <caption class="visually-hidden">Usuarios registrados</caption>
+                            <thead class="table-light border-bottom">
+                                <tr>
+                                    <th scope="col" class="ps-4">Nombre</th>
+                                    <th scope="col">Correo electrónico</th>
+                                    <th scope="col">Rol</th>
+                                    <th scope="col">Fecha de registro</th>
+                                    <th scope="col" class="text-center pe-4">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaUsuarios"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== MATRÍCULAS ===================== -->
+        <section id="seccionMatriculas" class="mb-5" aria-labelledby="tituloSeccionMatriculas">
+            <h2 id="tituloSeccionMatriculas" class="h3 text-white">Matrículas</h2>
+            <div id="mensajeMatriculasAdmin" class="mb-3" role="status" aria-live="polite"></div>
+            <div class="card shadow-sm border rounded-3 overflow-hidden formulario-fondo">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <caption class="visually-hidden">Matrículas de todos los alumnos</caption>
+                            <thead class="table-light border-bottom">
+                                <tr>
+                                    <th scope="col" class="ps-4">Alumno</th>
+                                    <th scope="col">Correo electrónico</th>
+                                    <th scope="col">Curso</th>
+                                    <th scope="col">Fecha de matrícula</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col" class="text-center pe-4">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaMatriculasAdmin"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
 </main>
 <footer>
     
@@ -53,7 +244,7 @@
 <script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/api.js" defer></script>
 <script src="js/sesion.js" defer></script>
-
+<script src="js/administracion.js" defer></script>
 </body>
 
 </html>
