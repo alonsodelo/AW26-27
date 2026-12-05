@@ -1,11 +1,11 @@
 async function peticionAPI(url, metodo = "GET", datos = null) {
     const opciones = { method: metodo, headers: { "Accept": "application/json" } };
-    
-    if(datos) {
+
+    if (datos) {
         opciones.headers["Content-Type"] = "application/json";
         opciones.body = JSON.stringify(datos);
     }
-    
+
     const respuesta = await fetch(url, opciones);
     if (respuesta.status === 204) return null;
 

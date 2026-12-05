@@ -2,14 +2,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const tablaDocentes = document.getElementById("tablaDocentes");
     const mensajeDocentes = document.getElementById("mensajeDocentes");
 
-     function crearCelda(texto, clase = "") {
+    function crearCelda(texto, clase = "") {
         const celda = document.createElement("td");
         celda.className = clase;
         celda.textContent = texto ?? "-";
         return celda;
     }
 
-     function crearCeldaCursos(cursos) {
+    function crearCeldaCursos(cursos) {
         const celda = document.createElement("td");
 
         if (cursos.length === 0) {
@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
         mensajeDocentes.textContent = "Cargando docentes...";
         try {
             const docentes = await peticionAPI("/api/docentes");
-            mensajeDocentes.textContent = docentes.length === 0 ? "No hay docentes registrados." : ""; 
+            mensajeDocentes.textContent = docentes.length === 0 ? "No hay docentes registrados." : "";
             renderizarDocentes(docentes);
         } catch (error) {
             if (error.estado === 401) {

@@ -1,5 +1,5 @@
-import { crearError } from "../utils/errores.js";
 import { query, pool } from "../db/mariadb.js";
+import { crearError } from "../utils/errores.js";
 
 export async function matricular(idUsuario, idCurso) {
     let conn;
@@ -66,14 +66,6 @@ export async function cancelarMatricula(idMatricula, usuario) {
 
     return { mensaje: "Matrícula cancelada" };
 }
-/*
-async function mostrarMatricula(idUsuario, idCurso){
-    const matricula = await query(
-        "SELECT id_matricula, id_usuario, id_curso, fecha_matricula, estado FROM matriculas WHERE id_usuario = ? AND id_curso = ?", 
-        [idUsuario, idCurso]
-    );
-    return matricula ?? null;
-} */
 
 export async function listarMatriculas() {
     return await query(`

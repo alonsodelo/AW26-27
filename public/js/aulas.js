@@ -2,14 +2,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const tablaAulas = document.getElementById("tablaAulas");
     const mensajeAulas = document.getElementById("mensajeAulas");
 
-     function crearCelda(texto, clase = "") {
+    function crearCelda(texto, clase = "") {
         const celda = document.createElement("td");
         celda.className = clase;
         celda.textContent = texto ?? "-";
         return celda;
     }
 
-     function crearCeldaCursos(cursos) {
+    function crearCeldaCursos(cursos) {
         const celda = document.createElement("td");
 
         if (cursos.length === 0) {
@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
         mensajeAulas.textContent = "Cargando aulas...";
         try {
             const aulas = await peticionAPI("/api/aulas");
-            mensajeAulas.textContent = aulas.length === 0 ? "No hay aulas registradas." : ""; 
+            mensajeAulas.textContent = aulas.length === 0 ? "No hay aulas registradas." : "";
             renderizarAulas(aulas);
         } catch (error) {
             if (error.estado === 401) {

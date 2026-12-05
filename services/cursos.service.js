@@ -125,7 +125,7 @@ export async function crearCurso(datos) {
 export async function modificarCurso(id, datos) {
     const c = await validarCurso(datos); // antes de abrir la transacción
 
-    //aqui literal que no se como hacerlo, pero lo que quiero es que si hay matriculas activas, no se pueda modificar el curso para que tenga menos plazas de las que ya tiene ocupadas.
+    // Si hay matrículas activas no se puede dejar el curso con menos plazas de las ocupadas
     let conn;
     try {
         conn = await pool.getConnection();
@@ -168,7 +168,7 @@ export async function eliminarCurso(id) {
             throw crearError(404, "El curso no existe");
         return { eliminado: true };
     } catch (err) {
-        if (err.errno !== 1451) 
+        if (err.errno !== 1451)
             throw err;
     }
 

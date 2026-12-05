@@ -64,7 +64,7 @@ h1 {
 
 .formulario-fondo {
     border-color: #ff95b7;
-    background-color:#fac8d8;
+    background-color: #fac8d8;
 }
 
 .peque {
@@ -81,7 +81,7 @@ h1 {
 }
 
 .btn-registro:hover {
-     background-color: var(--color-hover);
+    background-color: var(--color-hover);
     border-color: var(--color-hover);
     color: var(--color-blanco);
 }
@@ -116,7 +116,7 @@ h1 {
 .btn-filtro {
     color: white;
     background-color: #ff3b7c;
-     padding: 4px;
+    padding: 4px;
     border: 1px solid var(--color-borde);
     border-radius: 10px;
 }
@@ -140,8 +140,8 @@ h1 {
 
 .tituloCursos {
     color: #ffffff;
-    margin:auto;
-    background-color:#ff3b7c;
+    margin: auto;
+    background-color: #ff3b7c;
     padding: 2px;
     border: 1px solid white;
     border-radius: 7px;

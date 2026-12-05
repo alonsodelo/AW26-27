@@ -9,10 +9,10 @@ document.addEventListener("DOMContentLoaded", () => {
         contenedorResumen.textContent = "";
 
         const inputNombre = document.getElementById("nombre");
-        const inputEmail = document.getElementById("email")
-        const inputPassword = document.getElementById("password")
-        const inputPasswordConfirm = document.getElementById("confirmarPassword")
-    
+        const inputEmail = document.getElementById("email");
+        const inputPassword = document.getElementById("password");
+        const inputPasswordConfirm = document.getElementById("confirmarPassword");
+
         const nombre = inputNombre.value.trim();
         const email = inputEmail.value.trim();
         const password = inputPassword.value;
@@ -55,24 +55,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (!ok) {
-
             formulario.querySelector(".is-invalid").focus();
-
+            return;
         }
 
-
-        if (ok) {
-           try {
+        try {
             await peticionAPI("/api/registro", "POST", { nombre, email, password, confirmarPassword: passwordConfirm });
             mostrarConfirmacionDOM();
 
             setTimeout(() => {
                 window.location.href = "login.html";
             }, 1200);
-           } catch (err) {
-             mostrarErrorAPI(contenedorResumen, err);
-           }
-            
+        } catch (error) {
+            mostrarErrorAPI(contenedorResumen, error);
         }
     });
 

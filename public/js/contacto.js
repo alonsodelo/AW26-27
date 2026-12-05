@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ok = false;
         }
 
-         const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (email === "") {
             mostrarError(inputEmail, "error-emailContacto", "El correo electrónico es obligatorio.");
             ok = false;
@@ -38,38 +38,34 @@ document.addEventListener("DOMContentLoaded", () => {
             ok = false;
         }
 
-        if(asunto === ""){
+        if (asunto === "") {
             mostrarError(inputAsunto, "error-asuntoContacto", "Se debe seleccionar un asunto para la consulta.");
             ok = false;
-        } else if(!asuntosValidos.includes(asunto)) {
+        } else if (!asuntosValidos.includes(asunto)) {
             mostrarError(inputAsunto, "error-asuntoContacto", "Se debe seleccionar un asunto válido para la consulta.");
             ok = false;
         }
 
-        if(mensaje === ""){
+        if (mensaje === "") {
             mostrarError(inputMensaje, "error-mensajeContacto", "Se debe incluir un mensaje.");
             ok = false;
-        } else if(mensaje.length < 10){
+        } else if (mensaje.length < 10) {
             mostrarError(inputMensaje, "error-mensajeContacto", "El mensaje debe tener al menos 10 caracteres.");
             ok = false;
-        } else if(mensaje.length > 1000){
+        } else if (mensaje.length > 1000) {
             mostrarError(inputMensaje, "error-mensajeContacto", "El mensaje no puede superar los 1000 caracteres.");
             ok = false;
         }
 
         if (!ok) {
-
             formulario.querySelector(".is-invalid").focus();
-
+            return;
         }
 
-
-        if (ok) {
-            mostrarConfirmacionDOM(nombre, email);
-            formulario.reset();
-        }
+        mostrarConfirmacionDOM(nombre, email);
+        formulario.reset();
     });
-    
+
     function mostrarError(inputElemento, idDivError, mensaje) {
         inputElemento.classList.add("is-invalid");
         inputElemento.setAttribute("aria-invalid", "true");
@@ -88,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
         mensajesError.forEach((div) => (div.textContent = ""));
     }
 
-    function mostrarConfirmacionDOM(nombre, email){
+    function mostrarConfirmacionDOM(nombre, email) {
         const alerta = document.createElement("div");
         alerta.className = "alert alert-success";
         alerta.setAttribute("role", "alert");

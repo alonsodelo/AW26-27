@@ -8,11 +8,11 @@ document.addEventListener("DOMContentLoaded", () => {
         limpiarErrores();
         contenedorResumen.textContent = "";
 
-        const inputEmail = document.getElementById("email")
-        const inputPassword = document.getElementById("password")
+        const inputEmail = document.getElementById("email");
+        const inputPassword = document.getElementById("password");
 
         const email = inputEmail.value.trim();
-        const password = inputPassword.value; 
+        const password = inputPassword.value;
 
         let ok = true;
 
@@ -28,29 +28,24 @@ document.addEventListener("DOMContentLoaded", () => {
         if (password === "") {
             mostrarError(inputPassword, "error-password", "Debes introducir una contraseña.");
             ok = false;
-        } 
+        }
 
         if (!ok) {
-
             formulario.querySelector(".is-invalid").focus();
-
+            return;
         }
 
+        try {
+            await peticionAPI("/api/login", "POST", { email, password });
+            mostrarMensajeExito(email);
 
-        if (ok) {
-            try { 
-                await peticionAPI("/api/login", "POST", { email, password});
-                mostrarMensajeExito(email);
-
-                setTimeout(() => {
-                    window.location.href = "index.html";
-                }, 1200);
-            } catch (err) {
-                mostrarErrorAPI(contenedorResumen, err);
-            }
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 1200);
+        } catch (error) {
+            mostrarErrorAPI(contenedorResumen, error);
         }
     });
-
 
     function mostrarError(inputElemento, idDivError, mensaje) {
         inputElemento.classList.add("is-invalid");
@@ -77,5 +72,4 @@ document.addEventListener("DOMContentLoaded", () => {
         alerta.textContent = `Sesión iniciada como ${email}. Redirigiendo a Inicio...`;
         contenedorResumen.appendChild(alerta);
     }
-
 });

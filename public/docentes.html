@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Docentes - Centro de Formación</title>
-   
+
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="icon" href="img/logo-mini.png">
     <link rel="stylesheet" href="css/estilos.css">
@@ -12,7 +12,7 @@
 </head>
 <body>
     <a href="#contenido" class="visually-hidden-focusable saltar-contenido">Saltar al contenido principal</a>
-   <header class="mainHeader">
+    <header class="mainHeader">
         <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navegación principal">
             <div class="container">
                 <a class="navbar-brand" href="index.html">
@@ -45,36 +45,35 @@
     </header>
 
 <main id="contenido" class="container my-4" tabindex="-1">
-        <div class="mb-4">
-            <h1>Docentes</h1>
-            <p>Consulta el profesorado del centro de formación</p>
-        </div>
+    <div class="mb-4">
+        <h1>Docentes</h1>
+        <p>Consulta el profesorado del centro de formación</p>
+    </div>
 
-        <div id="mensajeDocentes" class="mb-3" role="status"></div>
-        <div class="card shadow-sm border rounded-3 overflow-hidden formulario-fondo">
-            <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0">
-                        <caption class="visually-hidden">Docentes del centro</caption>
-                        <thead class="table-light border-bottom">
-                            <tr>
-                                <th scope="col" class="ps-4" style="width: 80px;">Foto</th>
-                                <th scope="col">Nombre</th>
-                                <th scope="col">Especialidad</th>
-                                <th scope="col">Correo Electrónico</th>
-                                <th scope="col">Teléfono</th>
-                                <th scope="col">Cursos</th>
-                                <th scope="col" class="text-center pe-4">Estado</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tablaDocentes"></tbody>
-                    </table>
-                </div>
+    <div id="mensajeDocentes" class="mb-3" role="status"></div>
+    <div class="card shadow-sm border rounded-3 overflow-hidden formulario-fondo">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <caption class="visually-hidden">Docentes del centro</caption>
+                    <thead class="table-light border-bottom">
+                        <tr>
+                            <th scope="col" class="ps-4" style="width: 80px;">Foto</th>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Especialidad</th>
+                            <th scope="col">Correo Electrónico</th>
+                            <th scope="col">Teléfono</th>
+                            <th scope="col">Cursos</th>
+                            <th scope="col" class="text-center pe-4">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaDocentes"></tbody>
+                </table>
             </div>
         </div>
-    </main>
-
-    <footer class="border-top mt-auto py-4">
+    </div>
+</main>
+<footer class="border-top mt-auto py-4">
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
         <p class="mb-0">Centro de Formación · Aplicaciones Web 2026/27</p>
         <nav aria-label="Enlaces del pie de página">
@@ -85,11 +84,10 @@
         </nav>
     </div>
 </footer>
-
-    <script src="js/bootstrap.bundle.min.js" defer></script>
-    <script src="js/api.js" defer></script>
-    <script src="js/sesion.js" defer></script>
-    <script src="js/docentes.js" defer></script>
-
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/api.js" defer></script>
+<script src="js/sesion.js" defer></script>
+<script src="js/docentes.js" defer></script>
 </body>
+
 </html>
