@@ -47,31 +47,42 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if(mensaje === ""){
-            mostrarError(inputMensaje, "error-mensajeContacto", "Se debe incluir un mensaje");
+            mostrarError(inputMensaje, "error-mensajeContacto", "Se debe incluir un mensaje.");
             ok = false;
-        } else if(mensaje.length < 2){
-            mostrarError(inputMensaje, "error-mensajeCOntacto", "El mensaje debe contener al menos caracteres");
+        } else if(mensaje.length < 10){
+            mostrarError(inputMensaje, "error-mensajeContacto", "El mensaje debe tener al menos 10 caracteres.");
             ok = false;
         } else if(mensaje.length > 1000){
-            mostrarError(inputMensaje, "error-mensajeCOntacto", "El mensaje no puede exceder 1000 caracteres");
+            mostrarError(inputMensaje, "error-mensajeContacto", "El mensaje no puede superar los 1000 caracteres.");
             ok = false;
         }
 
-        if(ok){
+        if (!ok) {
+
+            formulario.querySelector(".is-invalid").focus();
+
+        }
+
+
+        if (ok) {
             mostrarConfirmacionDOM(nombre, email);
             formulario.reset();
         }
     });
     
     function mostrarError(inputElemento, idDivError, mensaje) {
-        inputElemento.classList.add("is-invalid"); 
+        inputElemento.classList.add("is-invalid");
+        inputElemento.setAttribute("aria-invalid", "true");
         const divError = document.getElementById(idDivError);
         divError.textContent = mensaje;
     }
 
     function limpiarErrores() {
-        const inputs = formulario.querySelectorAll(".form-control");
-        inputs.forEach((input) => input.classList.remove("is-invalid"));
+        const campos = formulario.querySelectorAll(".is-invalid");
+        campos.forEach((campo) => {
+            campo.classList.remove("is-invalid");
+            campo.removeAttribute("aria-invalid");
+        });
 
         const mensajesError = formulario.querySelectorAll(".invalid-feedback");
         mensajesError.forEach((div) => (div.textContent = ""));
@@ -79,12 +90,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function mostrarConfirmacionDOM(nombre, email){
         const alerta = document.createElement("div");
-        alerta.className = "alert, alert-success";
+        alerta.className = "alert alert-success";
         alerta.setAttribute("role", "alert");
 
         const titulo = document.createElement("h2");
         titulo.className = "h5 fw-bold mb-2";
-        titulo.textContent = `Se ha enviado correctamente el mensaje con nombre ${nombre} y email ${email}`;
+        titulo.textContent = `Gracias, ${nombre}. Tus datos son correctos, pero esta versión de la web todavía no envía mensajes.`;
 
         alerta.appendChild(titulo);
 

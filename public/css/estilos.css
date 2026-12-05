@@ -9,6 +9,9 @@
 
 body {
     background-color: var(--color-fondo);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 h1 {
@@ -71,7 +74,7 @@ h1 {
 }
 
 .btn-registro {
-    color: black;
+    color: var(--color-blanco);
     background-color: #ff3b7c;
     border: black;
     border-radius: 4px;
@@ -144,12 +147,19 @@ h1 {
     border-radius: 7px;
 }
 
-#contadorCursos {
+#contadorCursos,
+.badge-activo {
     color: #ffffff;
     background-color: #ed0043;
 }
 
-#textoBuscarCurso  {
+.badge.bg-success {
+    color: #ffffff;
+    background-color: #ed0043 !important;
+}
+
+#textoBuscarCurso,
+.titulo-seccion {
     background-color: var(--color-principal);
     border: 1px solid white;
     padding: 4px;
@@ -157,3 +167,149 @@ h1 {
     color: #ffffff;
 }
 
+.tarjeta-inicio,
+.tarjeta-inicio .card-link {
+    color: var(--color-blanco);
+}
+
+.tarjeta-inicio .card-link {
+    margin-left: 0;
+    margin-right: 1rem;
+}
+
+.saltar-contenido:focus {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2000;
+    padding: 8px 16px;
+    color: #000000;
+    background-color: #ffffff;
+    border-radius: var(--radio-borde);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+main:focus-visible {
+    outline: 3px solid #000000;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #ffffff;
+}
+
+html.letra-grande {
+    font-size: 112.5%;
+}
+
+html.letra-muy-grande {
+    font-size: 125%;
+}
+
+html.sin-animaciones *,
+html.sin-animaciones *::before,
+html.sin-animaciones *::after {
+    transition: none !important;
+    animation: none !important;
+}
+
+html.sin-animaciones .tarjeta-general .card:hover,
+html.sin-animaciones .tarjeta-docente:hover {
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tarjeta-general .card,
+    .tarjeta-docente {
+        transition: none;
+    }
+
+    .tarjeta-general .card:hover,
+    .tarjeta-docente:hover {
+        transform: none;
+    }
+}
+
+html.alto-contraste body {
+    color: #000000;
+    background-color: #ffffff;
+}
+
+html.alto-contraste h1,
+html.alto-contraste .tarjeta-inicio,
+html.alto-contraste .tarjeta-inicio .card-link,
+html.alto-contraste .tarjeta-inicio .form-text,
+html.alto-contraste .text-white {
+    color: #000000 !important;
+}
+
+html.alto-contraste .mainHeader,
+html.alto-contraste .navbar-dark .navbar-nav .nav-link {
+    color: #ffffff;
+    background-color: #000000;
+}
+
+html.alto-contraste .navbar-dark .navbar-text {
+    color: #ffffff !important;
+}
+
+html.alto-contraste a {
+    color: #00308f;
+    text-decoration: underline;
+}
+
+html.alto-contraste .mainHeader a,
+html.alto-contraste .btn {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+html.alto-contraste .btn,
+html.alto-contraste .btn:hover,
+html.alto-contraste .btn-light,
+html.alto-contraste .btn-outline-danger {
+    color: #ffffff;
+    background-color: #000000;
+    border: 2px solid #000000;
+}
+
+html.alto-contraste .btn:hover {
+    text-decoration: underline;
+}
+
+html.alto-contraste .tarjeta-registro,
+html.alto-contraste .tarjeta-docente,
+html.alto-contraste .card,
+html.alto-contraste .curso-completo,
+html.alto-contraste .breadcrumb,
+html.alto-contraste .formulario-fondo {
+    color: #000000;
+    background-color: #ffffff;
+    border: 2px solid #000000;
+    opacity: 1;
+}
+
+html.alto-contraste .tituloCursos,
+html.alto-contraste #textoBuscarCurso,
+html.alto-contraste .titulo-seccion,
+html.alto-contraste #contadorCursos,
+html.alto-contraste .badge-activo,
+html.alto-contraste .badge.bg-success,
+html.alto-contraste .peque {
+    color: #ffffff;
+    background-color: #000000 !important;
+    border-color: #000000;
+}
+
+html.alto-contraste .badge.bg-secondary {
+    color: #000000;
+    background-color: #ffffff !important;
+    border: 1px solid #000000;
+}
+
+html.alto-contraste .invalid-feedback,
+html.alto-contraste .text-danger {
+    color: #a00000 !important;
+    font-weight: bold;
+}

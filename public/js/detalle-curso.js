@@ -6,12 +6,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const id = Number(new URLSearchParams(window.location.search).get("id"));
     let usuario = null;
+    let yaMatriculado = false;
 
     function mostrarCurso(curso) {
         document.title = `${curso.nombre} - Centro de Formación`;
 
         const imagen = document.getElementById("imagenCurso");
-        imagen.src = curso.imagen ?? "img/fih.png";
+        imagen.src = curso.imagen ?? "img/logo-mini.png";
         imagen.alt = `Imagen del curso ${curso.nombre}`;
 
         document.getElementById("nombreCurso").textContent = curso.nombre;
@@ -52,8 +53,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const boton = document.createElement("button");
         boton.type = "button";
         boton.className = "btn btn-registro";
-        boton.textContent = inactivo ? "No disponible" : completo ? "Sin plazas" : "Matricularse";
-        boton.disabled = inactivo || completo;
+        if (yaMatriculado) boton.textContent = "Ya estás matriculado";
+        else if (inactivo) boton.textContent = "No disponible";
+        else if (completo) boton.textContent = "Sin plazas";
+        else boton.textContent = "Matricularse";
+        boton.disabled = yaMatriculado || inactivo || completo;
         boton.addEventListener("click", () => matricular(boton));
         zonaMatricula.appendChild(boton);
     }
@@ -72,7 +76,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function cargarCurso() {
         try {
-            mostrarCurso(await peticionAPI(`/api/cursos/${id}`));
+            const curso = await peticionAPI(`/api/cursos/${id}`);
+            if (usuario?.rol === "alumno") {
+                const matriculas = await peticionAPI("/api/matriculas/mias");
+                yaMatriculado = matriculas.some((m) => m.id_curso === id && m.estado === "activa");
+            }
+            mostrarCurso(curso);
         } catch (error) {
             detalleCurso.hidden = true;
             mostrarErrorAPI(mensajeDetalle, error);

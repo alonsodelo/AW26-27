@@ -45,7 +45,7 @@ router.patch("/:id", requiereLogin, async (req, res, next) => {
             throw crearError(400, "Matrícula no válida");
 
         if(req.body?.estado !== "cancelada")
-            throw crearError(400, "SOlo se puede cancelar la matrícula");
+            throw crearError(400, "Solo se puede cancelar la matrícula");
 
         const matricula = await cancelarMatricula(idMatricula, req.session.usuario);
         res.status(200).json(matricula);

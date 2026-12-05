@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const celdaEstado = document.createElement("td");
             celdaEstado.className = "text-center pe-4";
             const estado = document.createElement("span");
-            estado.className = aula.estado === "activa" ? "badge bg-success" : "badge bg-secondary";
+            estado.className = aula.estado === "activa" ? "badge badge-activo" : "badge bg-secondary";
             estado.textContent = aula.estado === "activa" ? "Activa" : "Inactiva";
             celdaEstado.appendChild(estado);
 

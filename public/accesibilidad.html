@@ -3,39 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Centro de Formación</title> <!--Falta elegir el nombre de la página creo que es centro Formación-->
+    <title>Accesibilidad - Centro de Formación</title>
    
     <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="icon" href="img/logo-mini.png">
     <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/preferencias.js"></script>
 </head>
 <body>
+    <a href="#contenido" class="visually-hidden-focusable saltar-contenido">Saltar al contenido principal</a>
     <header class="mainHeader">
-
-        <nav class="navbar navbar-expand-lg navbar-dark">
+        <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navegación principal">
             <div class="container">
-
                 <a class="navbar-brand" href="index.html">
-                    <img src="img/fih.png" alt="Logotipo del Centro de Formación" width="40" height="40" class="me-2">
+                    <img src="img/logo-mini.png" alt="Logotipo del Centro de Formación" width="43" height="40" class="me-2">
                     <span>Centro de Formación</span>
                 </a>
-        
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuOpciones">
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuOpciones" aria-controls="menuOpciones" aria-expanded="false" aria-label="Abrir menú">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                  <div class="collapse navbar-collapse" id="menuOpciones">
+                <div class="collapse navbar-collapse" id="menuOpciones">
                     <ul class="navbar-nav me-auto navbarPrincipal">
                         <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
                         <li class="nav-item"><a class="nav-link" href="cursos.html">Cursos</a></li>
                         <li class="nav-item"><a class="nav-link" href="docentes.html">Docentes</a></li>
                         <li class="nav-item"><a class="nav-link" href="aulas.html">Aulas</a></li>
                         <li class="nav-item"><a class="nav-link" href="matriculas.html">Mis Matrículas</a></li>
-                        <li class="nav-item"><a class="nav-link" href="accesibilidad.html">Accesibilidad</a></li>
-                        <li class="nav-item"><a class="nav-link" href ="administracion.html">Administración</a></li>
+                        <li class="nav-item"><a class="nav-link" href="administracion.html">Administración</a></li>
+                        <li class="nav-item"><a class="nav-link" href="accesibilidad.html" aria-current="page">Accesibilidad</a></li>
                     </ul>
 
-                     <ul class="navbar-nav ms-auto navbarPrincipal align-items-lg-center gap-2" id="menuUsuario">
-                        <li class="nav-item"><a class="nav-link" href= "login.html">Iniciar Sesión</a></li>
+                    <ul class="navbar-nav ms-auto navbarPrincipal align-items-lg-center gap-2" id="menuUsuario">
+                        <li class="nav-item"><a class="nav-link" href="login.html">Iniciar Sesión</a></li>
                         <li class="nav-item"><a class="nav-link" href="registro.html">Registrarse</a></li>
                     </ul>
                 </div>
@@ -43,16 +44,83 @@
         </nav>
     </header>
 
-<main class="container my-4">
-<h1>Centro de Formación</h1>
-<p>Contenido de accesibilidad</p>
+<main id="contenido" class="container my-4" tabindex="-1">
+    <div class="mb-4">
+        <h1>Accesibilidad</h1>
+        <p>Adapta la web a tus necesidades. Tus preferencias se guardan en este navegador y se aplican en todas las páginas.</p>
+    </div>
+
+    <section class="card tarjeta-registro tarjeta-inicio mb-4" aria-labelledby="tituloPreferencias">
+        <div class="card-body p-4">
+            <h2 id="tituloPreferencias" class="h4 mb-3">Preferencias de visualización</h2>
+
+            <form id="formAccesibilidad">
+                <fieldset class="mb-3">
+                    <legend class="fs-6 fw-bold">Tamaño de la letra</legend>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="tamanoLetra" id="letraNormal" value="normal">
+                        <label class="form-check-label" for="letraNormal">Normal</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="tamanoLetra" id="letraGrande" value="grande">
+                        <label class="form-check-label" for="letraGrande">Grande</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="tamanoLetra" id="letraMuyGrande" value="muy-grande">
+                        <label class="form-check-label" for="letraMuyGrande">Muy grande</label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="mb-3">
+                    <legend class="fs-6 fw-bold">Visualización</legend>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="altoContraste" aria-describedby="ayudaContraste">
+                        <label class="form-check-label" for="altoContraste">Alto contraste</label>
+                        <div id="ayudaContraste" class="form-text text-white">Texto negro sobre fondo blanco y enlaces subrayados.</div>
+                    </div>
+                    <div class="form-check form-switch mt-2">
+                        <input class="form-check-input" type="checkbox" role="switch" id="sinAnimaciones" aria-describedby="ayudaAnimaciones">
+                        <label class="form-check-label" for="sinAnimaciones">Reducir animaciones</label>
+                        <div id="ayudaAnimaciones" class="form-text text-white">Quita los movimientos al pasar el ratón por las tarjetas.</div>
+                    </div>
+                </fieldset>
+
+                <button type="button" id="btnRestablecer" class="btn btn-registro">Restablecer preferencias</button>
+            </form>
+
+            <div id="mensajeAccesibilidad" class="mt-3" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <section class="card tarjeta-registro tarjeta-inicio" aria-labelledby="tituloMedidas">
+        <div class="card-body p-4">
+            <h2 id="tituloMedidas" class="h4 mb-3">Cómo hemos cuidado la accesibilidad</h2>
+            <ul class="mb-0">
+                <li>Puedes recorrer toda la web con el teclado: <kbd>Tab</kbd> para avanzar, <kbd>Mayús</kbd> + <kbd>Tab</kbd> para retroceder y <kbd>Intro</kbd> para activar.</li>
+                <li>Al pulsar <kbd>Tab</kbd> por primera vez aparece el enlace «Saltar al contenido principal».</li>
+                <li>El elemento que tiene el foco se marca con un borde bien visible.</li>
+                <li>Cada campo de los formularios tiene su etiqueta y los errores se muestran junto al campo y se anuncian a los lectores de pantalla.</li>
+                <li>Las imágenes relevantes tienen texto alternativo.</li>
+                <li>La web se adapta a móviles, tabletas y ordenadores.</li>
+            </ul>
+        </div>
+    </section>
 </main>
-<footer>
-    
+<footer class="border-top mt-auto py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+        <p class="mb-0">Centro de Formación · Aplicaciones Web 2026/27</p>
+        <nav aria-label="Enlaces del pie de página">
+            <ul class="list-inline mb-0">
+                <li class="list-inline-item"><a href="cursos.html">Cursos</a></li>
+                <li class="list-inline-item"><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
 </footer>
 <script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/api.js" defer></script>
 <script src="js/sesion.js" defer></script>
+<script src="js/accesibilidad.js" defer></script>
 </body>
 
 </html>

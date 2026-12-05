@@ -3,39 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Centro de Formación</title> <!--Falta elegir el nombre de la página creo que es centro Formación-->
+    <title>Docentes - Centro de Formación</title>
    
     <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="icon" href="img/logo-mini.png">
     <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/preferencias.js"></script>
 </head>
 <body>
+    <a href="#contenido" class="visually-hidden-focusable saltar-contenido">Saltar al contenido principal</a>
    <header class="mainHeader">
-
-        <nav class="navbar navbar-expand-lg navbar-dark">
+        <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navegación principal">
             <div class="container">
-
                 <a class="navbar-brand" href="index.html">
-                    <img src="img/fih.png" alt="Logotipo del Centro de Formación" width="40" height="40" class="me-2">
+                    <img src="img/logo-mini.png" alt="Logotipo del Centro de Formación" width="43" height="40" class="me-2">
                     <span>Centro de Formación</span>
                 </a>
-        
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuOpciones">
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuOpciones" aria-controls="menuOpciones" aria-expanded="false" aria-label="Abrir menú">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                  <div class="collapse navbar-collapse" id="menuOpciones">
+                <div class="collapse navbar-collapse" id="menuOpciones">
                     <ul class="navbar-nav me-auto navbarPrincipal">
                         <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
                         <li class="nav-item"><a class="nav-link" href="cursos.html">Cursos</a></li>
-                        <li class="nav-item"><a class="nav-link" href="docentes.html">Docentes</a></li>
+                        <li class="nav-item"><a class="nav-link" href="docentes.html" aria-current="page">Docentes</a></li>
                         <li class="nav-item"><a class="nav-link" href="aulas.html">Aulas</a></li>
                         <li class="nav-item"><a class="nav-link" href="matriculas.html">Mis Matrículas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="administracion.html">Administración</a></li>
                         <li class="nav-item"><a class="nav-link" href="accesibilidad.html">Accesibilidad</a></li>
-                        <li class="nav-item"><a class="nav-link" href ="administracion.html">Administración</a></li>
                     </ul>
 
-                     <ul class="navbar-nav ms-auto navbarPrincipal align-items-lg-center gap-2" id="menuUsuario">
-                        <li class="nav-item"><a class="nav-link" href= "login.html">Iniciar Sesión</a></li>
+                    <ul class="navbar-nav ms-auto navbarPrincipal align-items-lg-center gap-2" id="menuUsuario">
+                        <li class="nav-item"><a class="nav-link" href="login.html">Iniciar Sesión</a></li>
                         <li class="nav-item"><a class="nav-link" href="registro.html">Registrarse</a></li>
                     </ul>
                 </div>
@@ -43,18 +44,18 @@
         </nav>
     </header>
 
-<main class="container my-4">
+<main id="contenido" class="container my-4" tabindex="-1">
         <div class="mb-4">
             <h1>Docentes</h1>
             <p>Consulta el profesorado del centro de formación</p>
         </div>
 
-        <!-- Tabla -->
         <div id="mensajeDocentes" class="mb-3" role="status"></div>
         <div class="card shadow-sm border rounded-3 overflow-hidden formulario-fondo">
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
+                        <caption class="visually-hidden">Docentes del centro</caption>
                         <thead class="table-light border-bottom">
                             <tr>
                                 <th scope="col" class="ps-4" style="width: 80px;">Foto</th>
@@ -73,8 +74,17 @@
         </div>
     </main>
 
-    <footer>
-    </footer>
+    <footer class="border-top mt-auto py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+        <p class="mb-0">Centro de Formación · Aplicaciones Web 2026/27</p>
+        <nav aria-label="Enlaces del pie de página">
+            <ul class="list-inline mb-0">
+                <li class="list-inline-item"><a href="cursos.html">Cursos</a></li>
+                <li class="list-inline-item"><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
 
     <script src="js/bootstrap.bundle.min.js" defer></script>
     <script src="js/api.js" defer></script>

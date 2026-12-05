@@ -30,6 +30,13 @@ document.addEventListener("DOMContentLoaded", () => {
             ok = false;
         } 
 
+        if (!ok) {
+
+            formulario.querySelector(".is-invalid").focus();
+
+        }
+
+
         if (ok) {
             try { 
                 await peticionAPI("/api/login", "POST", { email, password});
@@ -46,14 +53,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     function mostrarError(inputElemento, idDivError, mensaje) {
-        inputElemento.classList.add("is-invalid"); // Clase de Bootstrap que pone el borde rojo y activa .invalid-feedback
+        inputElemento.classList.add("is-invalid");
+        inputElemento.setAttribute("aria-invalid", "true");
         const divError = document.getElementById(idDivError);
         divError.textContent = mensaje;
     }
 
     function limpiarErrores() {
-        const inputs = formulario.querySelectorAll(".form-control");
-        inputs.forEach((input) => input.classList.remove("is-invalid"));
+        const campos = formulario.querySelectorAll(".is-invalid");
+        campos.forEach((campo) => {
+            campo.classList.remove("is-invalid");
+            campo.removeAttribute("aria-invalid");
+        });
 
         const mensajesError = formulario.querySelectorAll(".invalid-feedback");
         mensajesError.forEach((div) => (div.textContent = ""));

@@ -26,6 +26,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         mostrarEnlace("aulas.html", esAlumno || esAdmin);
         mostrarEnlace("matriculas.html", esAlumno);
         mostrarEnlace("administracion.html", esAdmin);
+        mostrarEnlace("accesibilidad.html", esAlumno || esAdmin);
     }
 
     function mostrarEnlace(href, visible) {
@@ -62,17 +63,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             const liCerrar = document.createElement("li");
             liCerrar.className = "nav-item";
-            const enlaceCerrar = document.createElement("a");
-            enlaceCerrar.className = "nav-link";
-            enlaceCerrar.href = "#";
-            enlaceCerrar.textContent = "Cerrar sesión";
+            const botonCerrar = document.createElement("button");
+            botonCerrar.type = "button";
+            botonCerrar.className = "nav-link border-0 bg-transparent";
+            botonCerrar.textContent = "Cerrar sesión";
+            botonCerrar.addEventListener("click", cerrarSesion);
 
-            enlaceCerrar.addEventListener("click", (e) => {
-                e.preventDefault();
-                cerrarSesion();
-            });
-
-            liCerrar.appendChild(enlaceCerrar);
+            liCerrar.appendChild(botonCerrar);
             menuUsuario.appendChild(liNombre);
             menuUsuario.appendChild(liCerrar);
 

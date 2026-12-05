@@ -34,7 +34,7 @@ app.use("/api/usuarios", usuariosRouter);
 app.use("/api", authRouter);
 
 app.use((req, res) => {
-    res.status(404).json({ error: 'Recurso o ruta no encontrada' });
+    res.status(404).json({ error: 'Recurso o ruta no encontrada', details: [] });
 });
 
 app.use((err, req, res, next) => {

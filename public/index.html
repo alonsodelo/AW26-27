@@ -3,39 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Centro de Formación</title> <!--Falta elegir el nombre de la página creo que es centro Formación-->
+    <title>Inicio - Centro de Formación</title>
    
     <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="icon" href="img/logo-mini.png">
     <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/preferencias.js"></script>
 </head>
 <body>
+    <a href="#contenido" class="visually-hidden-focusable saltar-contenido">Saltar al contenido principal</a>
     <header class="mainHeader">
-
-        <nav class="navbar navbar-expand-lg navbar-dark">
+        <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navegación principal">
             <div class="container">
-
                 <a class="navbar-brand" href="index.html">
-                    <img src="img/fih.png" alt="Logotipo del Centro de Formación" width="40" height="40" class="me-2">
+                    <img src="img/logo-mini.png" alt="Logotipo del Centro de Formación" width="43" height="40" class="me-2">
                     <span>Centro de Formación</span>
                 </a>
-        
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuOpciones">
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuOpciones" aria-controls="menuOpciones" aria-expanded="false" aria-label="Abrir menú">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                  <div class="collapse navbar-collapse" id="menuOpciones">
+                <div class="collapse navbar-collapse" id="menuOpciones">
                     <ul class="navbar-nav me-auto navbarPrincipal">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html" aria-current="page">Inicio</a></li>
                         <li class="nav-item"><a class="nav-link" href="cursos.html">Cursos</a></li>
                         <li class="nav-item"><a class="nav-link" href="docentes.html">Docentes</a></li>
                         <li class="nav-item"><a class="nav-link" href="aulas.html">Aulas</a></li>
                         <li class="nav-item"><a class="nav-link" href="matriculas.html">Mis Matrículas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="administracion.html">Administración</a></li>
                         <li class="nav-item"><a class="nav-link" href="accesibilidad.html">Accesibilidad</a></li>
-                        <li class="nav-item"><a class="nav-link" href ="administracion.html">Administración</a></li>
                     </ul>
 
-                     <ul class="navbar-nav ms-auto navbarPrincipal align-items-lg-center gap-2" id="menuUsuario">
-                        <li class="nav-item"><a class="nav-link" href= "login.html">Iniciar Sesión</a></li>
+                    <ul class="navbar-nav ms-auto navbarPrincipal align-items-lg-center gap-2" id="menuUsuario">
+                        <li class="nav-item"><a class="nav-link" href="login.html">Iniciar Sesión</a></li>
                         <li class="nav-item"><a class="nav-link" href="registro.html">Registrarse</a></li>
                     </ul>
                 </div>
@@ -43,16 +44,67 @@
         </nav>
     </header>
 
-<main class="container my-4">
-<h1>Centro de Formación</h1>
-<p>Contenido principal del centro de formacion lol</p>
-</main>
-<footer>
+<main id="contenido" class="container my-4" tabindex="-1">
+    <section class="py-4 mb-4">
+        <h1>Centro de Formación</h1>
+        <p class="lead">Cursos presenciales impartidos por docentes especializados en las aulas de nuestro centro. Consulta la oferta formativa, crea tu cuenta y matricúlate en línea.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="cursos.html" class="btn btn-registro">Ver el catálogo de cursos</a>
+            <a href="registro.html" class="btn btn-curso" data-perfil="visitante">Crear una cuenta</a>
+            <a href="login.html" class="btn btn-curso" data-perfil="visitante">Iniciar sesión</a>
+            <a href="accesibilidad.html" class="btn btn-curso" data-perfil="usuario" hidden>Accesibilidad</a>
+        </div>
+    </section>
 
+    <section class="row g-4" aria-label="Qué puedes hacer">
+        <div class="col-md-4">
+            <article class="card h-100 tarjeta-registro tarjeta-inicio">
+                <div class="card-body">
+                    <h2 class="h5">Consulta los cursos</h2>
+                    <p class="card-text">Fechas, horarios, docente, aula y plazas libres de cada curso, sin necesidad de registrarte.</p>
+                    <a href="cursos.html" class="card-link">Ir a cursos</a>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-4">
+            <article class="card h-100 tarjeta-registro tarjeta-inicio">
+                <div class="card-body">
+                    <h2 class="h5">Matricúlate</h2>
+                    <p class="card-text">Con tu cuenta de alumno puedes matricularte, cancelar una matrícula y volver a matricularte mientras queden plazas.</p>
+                    <a href="registro.html" class="card-link" data-perfil="visitante">Crear una cuenta</a>
+                    <a href="matriculas.html" class="card-link" data-perfil="alumno" hidden>Ver mis matrículas</a>
+                    <a href="administracion.html" class="card-link" data-perfil="admin" hidden>Gestionar matrículas</a>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-4">
+            <article class="card h-100 tarjeta-registro tarjeta-inicio">
+                <div class="card-body">
+                    <h2 class="h5">Conoce el centro</h2>
+                    <p class="card-text">Tras iniciar sesión puedes consultar los docentes y las aulas, con los cursos de cada uno.</p>
+                    <a href="login.html" class="card-link" data-perfil="visitante">Iniciar sesión</a>
+                    <a href="docentes.html" class="card-link" data-perfil="usuario" hidden>Ver docentes</a>
+                    <a href="aulas.html" class="card-link" data-perfil="usuario" hidden>Ver aulas</a>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+<footer class="border-top mt-auto py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+        <p class="mb-0">Centro de Formación · Aplicaciones Web 2026/27</p>
+        <nav aria-label="Enlaces del pie de página">
+            <ul class="list-inline mb-0">
+                <li class="list-inline-item"><a href="cursos.html">Cursos</a></li>
+                <li class="list-inline-item"><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
 </footer>
 <script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/api.js" defer></script>
 <script src="js/sesion.js" defer></script>
+<script src="js/inicio.js" defer></script>
 </body>
 
 </html>

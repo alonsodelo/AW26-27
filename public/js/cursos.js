@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     let cursos = [];
     let usuario = null;
+    let cursosMatriculado = [];
 
     const contenedorCursos = document.getElementById("contenedorCursos");
     const contadorCursos = document.getElementById("contadorCursos");
@@ -54,12 +55,16 @@ document.addEventListener("DOMContentLoaded", () => {
             return enlace;
         }
 
+        const yaMatriculado = cursosMatriculado.includes(curso.id_curso);
         const boton = document.createElement("button");
         boton.type = "button";
         boton.className = "btn btn-curso btn-sm";
         boton.dataset.id = curso.id_curso;
-        boton.textContent = estaInactivo ? "No disponible" : estaCompleto ? "Sin plazas" : "Matricularse";
-        boton.disabled = estaInactivo || estaCompleto;
+        if (yaMatriculado) boton.textContent = "Ya matriculado";
+        else if (estaInactivo) boton.textContent = "No disponible";
+        else if (estaCompleto) boton.textContent = "Sin plazas";
+        else boton.textContent = "Matricularse";
+        boton.disabled = yaMatriculado || estaInactivo || estaCompleto;
         return boton;
     }
 
@@ -90,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 : "card h-100";
 
             const imagen = document.createElement("img");
-            imagen.src = curso.imagen ?? "img/fih.png";
+            imagen.src = curso.imagen ?? "img/logo-mini.png";
             imagen.alt = `Imagen del curso ${curso.nombre}`;
             imagen.className = "card-img-top";
 
@@ -184,6 +189,10 @@ document.addEventListener("DOMContentLoaded", () => {
     async function cargarCursosDesdeAPI() {
         try {
             cursos = await peticionAPI("/api/cursos");
+            if (usuario?.rol === "alumno") {
+                const matriculas = await peticionAPI("/api/matriculas/mias");
+                cursosMatriculado = matriculas.filter((m) => m.estado === "activa").map((m) => m.id_curso);
+            }
             actualizarVista();
         } catch (error) {
             console.error("Error al cargar el catálogo:", error);

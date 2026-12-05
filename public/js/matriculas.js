@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const celdaEstado = document.createElement("td");
             const badge = document.createElement("span");
-            badge.className = activa ? "badge bg-success" : "badge bg-secondary";
+            badge.className = activa ? "badge badge-activo" : "badge bg-secondary";
             badge.textContent = activa ? "Activa" : "Cancelada";
             celdaEstado.appendChild(badge);
 

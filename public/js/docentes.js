@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const celdaFoto = document.createElement("td");
             celdaFoto.className = "ps-4";
             const foto = document.createElement("img");
-            foto.src = docente.foto ?? "img/fih.png"; // imagen por defecto si no tiene foto
+            foto.src = docente.foto ?? "img/logo-mini.png"; // imagen por defecto si no tiene foto
             foto.alt = `Foto de ${docente.nombre}`;
             foto.className = "rounded-circle border";
             foto.width = 45;
@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const celdaEstado = document.createElement("td");
             celdaEstado.className = "text-center pe-4";
             const estado = document.createElement("span");
-            estado.className = docente.activo ? "badge bg-success" : "badge bg-secondary";
+            estado.className = docente.activo ? "badge badge-activo" : "badge bg-secondary";
             estado.textContent = docente.activo ? "Activo" : "Inactivo";
             celdaEstado.appendChild(estado);
 
